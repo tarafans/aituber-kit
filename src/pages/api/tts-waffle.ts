@@ -3,7 +3,8 @@ import { withAccessPolicy } from '@/lib/accessPolicy/withAccessPolicy'
 import { routePolicies } from '@/lib/accessPolicy/routePolicies'
 
 const WAFFLE_TTS_URL = 'https://aniwaffle.com/v1/tts'
-const SAMPLE_RATE = 48000
+// Free / Starter を含む全プランで使えるサンプルレート
+const SAMPLE_RATE = 24000
 // 内蔵ボイス「凪」。どのワークスペースの API キーでも使える
 const DEFAULT_VOICE_ID = 'builtin_voice_062'
 

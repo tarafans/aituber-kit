@@ -140,7 +140,7 @@ describe('/api/tts-waffle', () => {
     expect(requestBody).toEqual({
       text: '<happy>こんにちは</happy>',
       voice_id: 'v1',
-      output_format: 'pcm_48000',
+      output_format: 'pcm_24000',
     })
     expect(res._status).toBe(200)
     expect(res._headers['Content-Type']).toBe('audio/wav')
@@ -150,7 +150,7 @@ describe('/api/tts-waffle', () => {
     expect(wav.toString('ascii', 0, 4)).toBe('RIFF')
     expect(wav.toString('ascii', 8, 12)).toBe('WAVE')
     expect(wav.readUInt16LE(22)).toBe(1) // channels
-    expect(wav.readUInt32LE(24)).toBe(48000) // sample rate
+    expect(wav.readUInt32LE(24)).toBe(24000) // sample rate
     expect(wav.readUInt32LE(40)).toBe(96) // data size
   })
 
@@ -166,7 +166,7 @@ describe('/api/tts-waffle', () => {
 
     const wav = res._body as Buffer
     expect(wav.readUInt16LE(22)).toBe(2)
-    expect(wav.readUInt32LE(28)).toBe(48000 * 2 * 2) // byte rate
+    expect(wav.readUInt32LE(28)).toBe(24000 * 2 * 2) // byte rate
   })
 
   it('should reject server env key usage when guard mode is not configured', async () => {
